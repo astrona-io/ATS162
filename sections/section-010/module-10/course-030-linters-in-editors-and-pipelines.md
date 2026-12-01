@@ -30,7 +30,7 @@ A **pipeline** (also called CI, continuous integration) is a set of commands tha
 
 The `pre-commit` tool runs checks before Git even makes a commit. The yamllint documentation shows the entry for its configuration file, `.pre-commit-config.yaml`, which is itself a YAML file.
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 Projects that deploy to Kubernetes keep their manifests, Helm values and pipeline files in Git, and a pipeline checks them on every change. `yamllint` is usually the first and fastest step: it runs in under a second and stops a broken file before slower steps such as schema checks or a test deployment.
 

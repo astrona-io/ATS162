@@ -91,7 +91,7 @@ Editors use the same schemas to check while you type. Visual Studio Code, Neovim
 
 The comment is an ordinary YAML comment, so it changes nothing for other tools. The editor and `check-jsonschema` then use the same rules.
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 A pipeline that runs `check-jsonschema` stops a settings file with a wrong type before it reaches a running service, where the same mistake might only show up as a crash at start. With the built-in schemas, the same step also checks Compose files and pipeline files. Editor support catches most of these mistakes even earlier, while the file is written.
 

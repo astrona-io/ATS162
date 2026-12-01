@@ -158,7 +158,7 @@ jq keys stations.json
 ]
 ```
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 Kubernetes, cloud providers and most web services answer in JSON. `kubectl get pods -o json`, for example, prints one big JSON document, and a filter such as `.items[].metadata.name` turns it into a list of names. `jq` filters like the ones on this page are how scripts pull exactly the value they need from that output.
 

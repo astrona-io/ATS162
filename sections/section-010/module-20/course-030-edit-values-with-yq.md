@@ -135,7 +135,7 @@ mv new.json stations.json
 
 Never send the output straight back into the file you read with `> stations.json`: the shell empties the file before `jq` reads it.
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 Pipelines change YAML all the time: a new image tag after a build, a different number of replicas per environment, a feature switch for one cluster. `yq -i` makes these changes in one line, keeps the comments that explain the settings, and leaves the rest of the file untouched, so a review shows only the line that changed.
 

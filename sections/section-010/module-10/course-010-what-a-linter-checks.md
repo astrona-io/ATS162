@@ -136,7 +136,7 @@ probe.yaml
 
 Only the long line is left. It moved to line 12, because the file has one more line now. The next page fixes it by changing the rule. When `yamllint` finds no problem, it prints nothing at all and exits with `0`.
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 Kubernetes manifests, Compose files and the pipelines that deploy them are YAML, and many people edit the same files. A linter keeps them in one style, so a change shows up as a small, clear difference in a review. It also catches values such as `no` that tools read in different ways, before they reach a running system.
 

@@ -105,7 +105,7 @@ PyYAML, a popular Python library for YAML, follows YAML 1.1. Your playground has
 
 One tool reads the text `no`, the other the boolean `false`. That is why the `truthy` rule wants only `true` and `false`: those two words mean the same in both versions. Write `true` or `false` for a boolean, and put quotes around a word such as `"no"` when you mean the text. The rule also checks keys: the key `on` in a GitHub Actions workflow is reported too, which is why the yamllint documentation shows that file with a `disable-line` comment.
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 `kubectl` turns a YAML manifest into JSON with a library that follows the YAML 1.1 boolean rules, while `yq` and many newer tools follow YAML 1.2. A `yes` that one tool reads as text and another as `true` is a bug that is hard to find. The `truthy` rule removes it at the source.
 

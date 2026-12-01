@@ -72,7 +72,7 @@ Summary: 1 resource found in 1 file - Valid: 0, Invalid: 0, Errors: 1, Skipped: 
 
 The line is shortened here. Note `Errors: 1`: the file was not checked at all, which is different from `Invalid`. Pipelines without internet access download the schemas once and point `kubeconform` at a local copy with `-schema-location`. `-kubernetes-version` chooses the schemas of one Kubernetes version instead of the newest.
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 `kubectl apply` would reject this Deployment too, but only when a cluster is there to ask. `kubeconform` runs in a pipeline in a fraction of a second, without a cluster and without credentials, so a manifest with a wrong type never reaches a cluster. It is usually the step right after `yamllint`.
 

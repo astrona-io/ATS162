@@ -151,7 +151,7 @@ relay
 
 `>` creates the file, or empties it first when it exists. Remove the test file with `rm names.txt`.
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 Kubernetes manifests, Helm values files and Compose files are YAML. `yq` reads them without converting them first, so a script can check the image of every container in a manifest, or a pipeline can print the version from a values file, with one short command.
 

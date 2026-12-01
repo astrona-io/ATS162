@@ -88,7 +88,7 @@ YAML and JSON describe the same data: mappings, lists, strings, numbers, boolean
 
 This also means the YAML version decides the result. Under YAML 1.2, `port: "7070"` is a string and `debug: no` is the text `no`, so both break this schema. The next page shows the errors.
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 Every Kubernetes resource has a schema. The API server publishes them in the OpenAPI format, which builds on JSON Schema, `kubectl explain` prints parts of them, and custom resources carry their own schema in their definition. Helm charts can ship a `values.schema.json` that checks the values a user gives. Reading a schema tells you exactly which keys and values a tool accepts, without guessing from examples.
 
