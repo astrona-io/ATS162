@@ -61,7 +61,7 @@ modules:
     difficulty: beginner
     estimated_duration: 10m
     topic: yamllint
-    task_kind: fix
+    task_kind: troubleshooting
     learning_goals:
     - Read a yamllint report and fix a YAML file until it passes yamllint in strict mode, keeping
       its data and comments.
@@ -154,7 +154,7 @@ modules:
     difficulty: intermediate
     estimated_duration: 15m
     topic: json-schema
-    task_kind: fix
+    task_kind: troubleshooting
     learning_goals:
     - Validate YAML files against a given JSON Schema with check-jsonschema, and fix type, enum
       and unknown-key errors in the data without changing the schema.
