@@ -1,0 +1,177 @@
+# Knowledge check for section 010, module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats162-010-03
+course_id: ATS162
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Validating With Schemas
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats162-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what a schema adds to a linter.
+  source_readings:
+  - sections/section-010/module-30/course-010-what-json-schema-is.md
+  prompt: Which problem can a schema find that `yamllint` cannot?
+  options:
+  - id: a
+    text: A trailing space at the end of a line.
+    explanation: That is a style problem `yamllint` finds.
+  - id: b
+    text: A port written as text where the program needs a whole number.
+    explanation: Correct. A schema knows the rules of the data.
+  - id: c
+    text: A line longer than 80 characters.
+    explanation: That is the `line-length` rule of `yamllint`.
+  - id: d
+    text: A missing `---` at the start of the file.
+    explanation: That is the `document-start` rule of `yamllint`.
+  correct_option: b
+  explanation: A linter checks how a file is written; a schema checks the keys, types and values of the
+    data.
+- id: ats162-010-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the required keyword.
+  source_readings:
+  - sections/section-010/module-30/course-010-what-json-schema-is.md
+  prompt: 'A schema has `"required": ["name", "port", "mode"]` and also describes `debug` under `properties`.
+    Which statement is true?'
+  options:
+  - id: a
+    text: '`debug` must be in every file.'
+    explanation: A key in `properties` is optional unless it is in `required`.
+  - id: b
+    text: Every file must have exactly four keys.
+    explanation: '`required` sets a minimum, not an exact count.'
+  - id: c
+    text: '`name`, `port` and `mode` must be there; `debug` may be left out.'
+    explanation: Correct.
+  - id: d
+    text: '`required` sets the order of the keys.'
+    explanation: JSON Schema does not check key order.
+  correct_option: c
+  explanation: '`required` lists the keys that must be present. Other keys in `properties` are optional.'
+- id: ats162-010-03-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain additionalProperties false.
+  source_readings:
+  - sections/section-010/module-30/course-010-what-json-schema-is.md
+  - sections/section-010/module-30/course-020-validate-with-check-jsonschema.md
+  prompt: 'A file contains `retires: 3`, a typo for `retries`. When does the schema report it?'
+  options:
+  - id: a
+    text: Always, because the schema knows English words.
+    explanation: A schema only knows its own keywords and keys.
+  - id: b
+    text: Never, because unknown keys are ignored.
+    explanation: That is true only when unknown keys are allowed.
+  - id: c
+    text: Only when `retries` is in `required`.
+    explanation: That reports the missing `retries`, not the typo itself.
+  - id: d
+    text: 'When the schema sets `additionalProperties: false`.'
+    explanation: Correct. Unknown keys are then errors.
+  correct_option: d
+  explanation: '`additionalProperties: false` forbids every key that `properties` does not list, so typos
+    fail the check.'
+- id: ats162-010-03-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why a JSON schema checks YAML.
+  source_readings:
+  - sections/section-010/module-30/course-010-what-json-schema-is.md
+  prompt: Why can a JSON Schema validate a YAML file?
+  options:
+  - id: a
+    text: The validator reads the file into data first, and YAML and JSON hold the same kinds of data.
+    explanation: Correct.
+  - id: b
+    text: YAML files are converted to JSON text by the editor.
+    explanation: The validator reads the YAML itself.
+  - id: c
+    text: JSON Schema checks the text and the indentation.
+    explanation: A schema checks data, not text.
+  - id: d
+    text: It cannot; YAML needs its own schema language.
+    explanation: JSON Schema is commonly used for YAML.
+  correct_option: a
+  explanation: A validator checks data. Mappings, lists, strings, numbers, booleans and null exist in
+    both formats.
+- id: ats162-010-03-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read a check-jsonschema error.
+  source_readings:
+  - sections/section-010/module-30/course-020-validate-with-check-jsonschema.md
+  prompt: 'What does `broken.yaml::$.debug: ''no'' is not of type ''boolean''` mean?'
+  options:
+  - id: a
+    text: The key `debug` is missing.
+    explanation: A missing key is reported as a required property.
+  - id: b
+    text: '`check-jsonschema` read `debug: no` as the text `no`, because it follows YAML 1.2.'
+    explanation: 'Correct. Write `debug: false`.'
+  - id: c
+    text: The schema does not allow booleans.
+    explanation: It wants a boolean and got text.
+  - id: d
+    text: Line `debug` of the file has a trailing space.
+    explanation: '`$.debug` is a path in the data, not a style problem.'
+  correct_option: b
+  explanation: '`$.debug` is the path to the value. Under YAML 1.2, `no` is a string, so a boolean rule
+    fails.'
+- id: ats162-010-03-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Fix a value that loses its meaning as a number.
+  source_readings:
+  - sections/section-010/module-30/course-020-validate-with-check-jsonschema.md
+  prompt: 'A schema wants `version` as a string, and the file has `version: 2.10`. What do you write?'
+  options:
+  - id: a
+    text: '`version: 2.1`'
+    explanation: That is still a number, and it changes the version.
+  - id: b
+    text: '`version: 2.10.0`'
+    explanation: That changes the version.
+  - id: c
+    text: '`version: "2.10"`'
+    explanation: Correct. The quotes keep the text, including the trailing zero.
+  - id: d
+    text: Change the schema type to `number`.
+    explanation: Fix the data, not the schema; a number would read as 2.1.
+  correct_option: c
+  explanation: Without quotes, `2.10` is the number 2.1. Quotes keep it as the text `2.10`.
+- id: ats162-010-03-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Describe what kubeconform needs to run.
+  source_readings:
+  - sections/section-010/module-30/course-030-preview-kubeconform.md
+  prompt: '`kubeconform` reports `Errors: 1` with `failed downloading schema`. What happened?'
+  options:
+  - id: a
+    text: The manifest has a wrong type.
+    explanation: A wrong type is counted as `Invalid`.
+  - id: b
+    text: The cluster refused the manifest.
+    explanation: '`kubeconform` does not talk to a cluster.'
+  - id: c
+    text: The YAML has a trailing space.
+    explanation: '`kubeconform` does not check style.'
+  - id: d
+    text: It could not download the schema, so the resource was not checked.
+    explanation: Correct. Give it network access or a local copy with `-schema-location`.
+  correct_option: d
+  explanation: '`kubeconform` downloads Kubernetes schemas from GitHub. Without them it cannot check the
+    resource and counts an error.'

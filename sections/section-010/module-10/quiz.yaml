@@ -1,0 +1,179 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats162-010-01
+course_id: ATS162
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Linting YAML
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats162-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the difference between a parser error and a linter report.
+  source_readings:
+  - sections/section-010/module-10/course-010-what-a-linter-checks.md
+  prompt: '`yq .name probe.yaml` prints `probe`, but `yamllint probe.yaml` reports five problems. What
+    does this tell you?'
+  options:
+  - id: a
+    text: The file is not valid YAML.
+    explanation: If the file were not valid YAML, `yq` could not read it.
+  - id: b
+    text: The file parses, but it breaks rules of style and safety that the linter checks.
+    explanation: Correct. A linter reports problems a parser accepts.
+  - id: c
+    text: '`yq` and `yamllint` use different YAML files.'
+    explanation: Both read the same file.
+  - id: d
+    text: '`yamllint` changed the file while reading it.'
+    explanation: '`yamllint` only reads; it never changes the file.'
+  correct_option: b
+  explanation: A parser only checks that a file follows the format. A linter also reports style and safety
+    problems in files that parse.
+- id: ats162-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read a line of the yamllint report.
+  source_readings:
+  - sections/section-010/module-10/course-010-what-a-linter-checks.md
+  prompt: What does the report line `4:11  error  trailing spaces  (trailing-spaces)` tell you?
+  options:
+  - id: a
+    text: Line 11, character 4 has a tab.
+    explanation: The order is line first, then column, and the problem is spaces.
+  - id: b
+    text: The file has 4 errors and 11 warnings.
+    explanation: The numbers are a position, not counts.
+  - id: c
+    text: Line 4 ends in spaces, starting at character 11, and the rule is `trailing-spaces`.
+    explanation: Correct. Position, level, message and rule.
+  - id: d
+    text: Lines 4 to 11 are too long.
+    explanation: Long lines are reported by the `line-length` rule.
+  correct_option: c
+  explanation: Each report line has line:column, the level, a message and the rule name in brackets.
+- id: ats162-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Use the exit code of yamllint.
+  source_readings:
+  - sections/section-010/module-10/course-010-what-a-linter-checks.md
+  - sections/section-010/module-10/course-020-rules-and-the-configuration-file.md
+  prompt: A file has two warnings and no errors. Which exit codes do `yamllint file.yaml` and `yamllint
+    -s file.yaml` return?
+  options:
+  - id: a
+    text: 1 and 1
+    explanation: Without errors, the normal run does not return 1.
+  - id: b
+    text: 0 and 0
+    explanation: Strict mode counts warnings.
+  - id: c
+    text: 2 and 0
+    explanation: It is the other way round.
+  - id: d
+    text: 0 and 2
+    explanation: Correct. Warnings alone exit with 0, and with 2 in strict mode.
+  correct_option: d
+  explanation: '`yamllint` exits with 1 for errors and 0 otherwise; in strict mode (`-s`), warnings alone
+    give 2.'
+- id: ats162-010-01-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Change a rule with a .yamllint file.
+  source_readings:
+  - sections/section-010/module-10/course-020-rules-and-the-configuration-file.md
+  prompt: Your project allows lines of up to 100 characters. Which `.yamllint` file keeps every other
+    default rule?
+  options:
+  - id: a
+    text: '`extends: default` and `rules:` with `line-length:` and `max: 100` under it'
+    explanation: Correct. It starts from the defaults and changes one rule.
+  - id: b
+    text: '`line-length: 100` on its own'
+    explanation: Rules belong under the `rules` key, and the file must extend a preset to keep the others.
+  - id: c
+    text: '`extends: relaxed`'
+    explanation: The relaxed preset changes many rules, not one.
+  - id: d
+    text: '`# yamllint disable rule:line-length` in `.yamllint`'
+    explanation: That is a comment in a data file, and it switches the rule off completely.
+  correct_option: a
+  explanation: 'Start from a preset with `extends: default`, then change single rules under `rules`.'
+- id: ats162-010-01-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain why yamllint warns about truthy values.
+  source_readings:
+  - sections/section-010/module-10/course-020-rules-and-the-configuration-file.md
+  prompt: 'Why does `yamllint` report `debug: no` with the `truthy` rule?'
+  options:
+  - id: a
+    text: '`no` is not valid YAML.'
+    explanation: '`no` is valid YAML; every tool can read it.'
+  - id: b
+    text: Booleans are not allowed in YAML.
+    explanation: YAML has the booleans `true` and `false`.
+  - id: c
+    text: YAML 1.1 tools read `no` as `false`, YAML 1.2 tools as the text `no`.
+    explanation: Correct. Only `true` and `false` mean the same in both versions.
+  - id: d
+    text: The value must be written in capital letters.
+    explanation: Capitals do not change the problem.
+  correct_option: c
+  explanation: YAML 1.1 read yes, no, on and off as booleans; YAML 1.2 reads them as text. `true` and
+    `false` are safe in both.
+- id: ats162-010-01-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Switch a rule off for one line.
+  source_readings:
+  - sections/section-010/module-10/course-020-rules-and-the-configuration-file.md
+  prompt: One line holds a long web address that must not be split. What is the narrowest way to let it
+    pass?
+  options:
+  - id: a
+    text: Run `yamllint -d relaxed` on the whole project.
+    explanation: That changes many rules for every file.
+  - id: b
+    text: Delete the line.
+    explanation: The address is needed.
+  - id: c
+    text: Add `# yamllint disable` at the top of the file.
+    explanation: That switches rules off for the rest of the file.
+  - id: d
+    text: Add `# yamllint disable-line rule:line-length` at the end of that line.
+    explanation: Correct. It excuses one rule on one line.
+  correct_option: d
+  explanation: A `disable-line` comment for one named rule excuses only that line.
+- id: ats162-010-01-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Run yamllint in a pipeline.
+  source_readings:
+  - sections/section-010/module-10/course-030-linters-in-editors-and-pipelines.md
+  prompt: How does a pipeline step that runs `yamllint .` stop a change with errors?
+  options:
+  - id: a
+    text: '`yamllint` exits with a code other than 0, so the step fails.'
+    explanation: Correct. Pipelines use the exit code.
+  - id: b
+    text: '`yamllint` deletes the broken files.'
+    explanation: '`yamllint` never changes files.'
+  - id: c
+    text: '`yamllint` fixes the files and pushes a commit.'
+    explanation: '`yamllint` only reports problems.'
+  - id: d
+    text: The pipeline reads the editor settings of the author.
+    explanation: A pipeline uses the `.yamllint` file in the repository.
+  correct_option: a
+  explanation: A pipeline step fails when its command exits with a code other than 0, and `yamllint` exits
+    with 1 when it finds errors.

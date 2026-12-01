@@ -1,0 +1,176 @@
+# Knowledge check for section 010, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats162-010-02
+course_id: ATS162
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Querying YAML And JSON
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats162-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Print values with a path.
+  source_readings:
+  - sections/section-010/module-20/course-010-query-json-with-jq.md
+  prompt: Which filter prints the name of every station in `stations.json`?
+  options:
+  - id: a
+    text: '`.stations.name`'
+    explanation: That asks the list for a key, and `jq` stops with an error.
+  - id: b
+    text: '`.stations[].name`'
+    explanation: Correct. `[]` takes every item, then `.name` steps into each.
+  - id: c
+    text: '`.name[]`'
+    explanation: There is no top-level key `name`.
+  - id: d
+    text: '`.stations[0]`'
+    explanation: That prints only the first station.
+  correct_option: b
+  explanation: '`[]` takes every item of a list, and `.name` then reads the key in each item.'
+- id: ats162-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Print plain text with jq.
+  source_readings:
+  - sections/section-010/module-20/course-010-query-json-with-jq.md
+  - sections/section-010/module-20/course-020-query-yaml-with-yq.md
+  prompt: '`jq .network stations.json` prints `"scout"` with quotes. How do you get `scout` without quotes?'
+  options:
+  - id: a
+    text: Use `yq -o json`.
+    explanation: '`-o json` prints JSON, which keeps the quotes.'
+  - id: b
+    text: Add `| length`.
+    explanation: '`length` counts characters.'
+  - id: c
+    text: Add `-r` for raw output.
+    explanation: Correct. `yq` prints plain strings by default.
+  - id: d
+    text: Put the filter in double quotes.
+    explanation: Shell quotes do not change the output of `jq`.
+  correct_option: c
+  explanation: '`jq -r` prints strings as plain text. `yq` does this without an option.'
+- id: ats162-010-02-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Filter a list with select.
+  source_readings:
+  - sections/section-010/module-20/course-010-query-json-with-jq.md
+  - sections/section-010/module-20/course-020-query-yaml-with-yq.md
+  prompt: What does `.stations[] | select(.channel > 5) | .name` print for stations with channels 7, 12
+    and 3?
+  options:
+  - id: a
+    text: The names of the stations with channel 7 and 12.
+    explanation: Correct. `select` keeps items where the condition is true.
+  - id: b
+    text: The name of the station with channel 3.
+    explanation: That station fails the condition.
+  - id: c
+    text: '`true`, `true`, `false`.'
+    explanation: That would be `.stations[] | .channel > 5` without `select`.
+  - id: d
+    text: The number 2.
+    explanation: Counting needs `[...] | length`.
+  correct_option: a
+  explanation: '`select(condition)` passes on only the items where the condition is true.'
+- id: ats162-010-02-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Know how yq differs from jq.
+  source_readings:
+  - sections/section-010/module-20/course-020-query-yaml-with-yq.md
+  prompt: Which statement about `keys` is true?
+  options:
+  - id: a
+    text: Both sort the keys.
+    explanation: '`yq` keeps the file order.'
+  - id: b
+    text: Neither prints the keys of a mapping.
+    explanation: Both do.
+  - id: c
+    text: '`yq keys` sorts them, `jq keys` keeps the file order.'
+    explanation: It is the other way round.
+  - id: d
+    text: '`jq keys` sorts them, `yq keys` keeps the file order.'
+    explanation: Correct.
+  correct_option: d
+  explanation: '`jq keys` returns the keys sorted; `yq keys` keeps the order of the file.'
+- id: ats162-010-02-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Save an edit in place.
+  source_readings:
+  - sections/section-010/module-20/course-030-edit-values-with-yq.md
+  prompt: You run `yq '.owner = "Kai Okafor"' stations.yaml`. What happens to the file?
+  options:
+  - id: a
+    text: Nothing. `yq` prints the changed data; `-i` would write it into the file.
+    explanation: Correct. Without `-i` the file stays as it is.
+  - id: b
+    text: The owner changes in the file.
+    explanation: That needs `-i`.
+  - id: c
+    text: The file is emptied.
+    explanation: That happens with `> stations.yaml`, not here.
+  - id: d
+    text: All comments are removed.
+    explanation: '`yq` keeps comments, and here it does not write at all.'
+  correct_option: a
+  explanation: Without `-i`, `yq` only prints the result. Run a change without `-i` first, then add `-i`.
+- id: ats162-010-02-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Change a selected item with parentheses.
+  source_readings:
+  - sections/section-010/module-20/course-030-edit-values-with-yq.md
+  prompt: What does `yq -i '.stations[] | select(.name == "bridge") | .enabled = true' stations.yaml`
+    do?
+  options:
+  - id: a
+    text: It sets `enabled` of the bridge and keeps the rest of the file.
+    explanation: That needs parentheses around the left side.
+  - id: b
+    text: It fails with a syntax error.
+    explanation: The filter is valid.
+  - id: c
+    text: It replaces the whole file with the bridge station.
+    explanation: Correct. Without parentheses, the result is only the selected item.
+  - id: d
+    text: It sets `enabled` on every station.
+    explanation: '`select` limits it to the bridge.'
+  correct_option: c
+  explanation: Write `(.stations[] | select(.name == "bridge") | .enabled) = true` to change one item
+    and keep the file.
+- id: ats162-010-02-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Choose the type of a new value.
+  source_readings:
+  - sections/section-010/module-20/course-030-edit-values-with-yq.md
+  prompt: After `yq -i '.stations[0].channel = "15"' stations.yaml`, what does `yq '.stations[0].channel
+    | tag' stations.yaml` print?
+  options:
+  - id: a
+    text: '`!!int`'
+    explanation: The quotes make it a string.
+  - id: b
+    text: '`!!str`'
+    explanation: Correct. Write `= 15` for a number.
+  - id: c
+    text: '`!!float`'
+    explanation: There is no decimal point, and the quotes make it a string.
+  - id: d
+    text: '`15`'
+    explanation: '`tag` prints the type, not the value.'
+  correct_option: b
+  explanation: Quotes in the filter make the new value a string, just like quotes in a YAML file.

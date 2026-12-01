@@ -1,0 +1,189 @@
+# Course manifest for ATS162 - YAML & Config Fundamentals: Validating And Querying (ATP030).
+#
+# One entry per section under `modules:`. A section lists, in order: its
+# introduction, then for each module its landing page (course-000.md), its
+# parts, and right after the part a lab tests, the lab's question.md, the
+# `type: lab` entry and the lab's solution.md. The module's summary and its
+# knowledge check come last. The final domain quiz closes the course.
+# Playgrounds are not listed: the playground marker on the landing page shows
+# them. The track has no certification exam, so there is no certification
+# block. Lab `resources` link only to official specifications and tool manuals.
+#
+# Every `path:` is relative to this file.
+training:
+  id: ATS162
+  title: 'YAML & Config Fundamentals: Validating And Querying'
+  maturity: alpha
+  description: 'Reading, labs and knowledge checks for Validating And Querying, the third domain
+    of YAML & Config Fundamentals: linting YAML with yamllint, querying and editing YAML and JSON
+    with yq and jq, and validating files against a JSON Schema with check-jsonschema.'
+modules:
+- id: module-intro
+  title: Introduction
+  description: Who the course is for, how to set up your machine and how the course is made.
+  content:
+  - type: reading
+    title: Introduction
+    path: sections/intro/00-introduction.md
+  - type: reading
+    title: Welcome To The Course
+    path: sections/intro/10-welcome.md
+  - type: reading
+    title: Get Your Machine Ready
+    path: sections/intro/20-get-your-machine-ready.md
+  - type: reading
+    title: How This Course Is Made
+    path: sections/intro/30-how-this-course-is-made.md
+- id: module-010
+  title: Validating And Querying
+  description: Lint YAML with yamllint, query and edit YAML and JSON with yq and jq, and validate
+    files against a JSON Schema, with a preview of kubeconform.
+  status: alpha
+  content:
+  - type: reading
+    title: Validating And Querying
+    path: sections/section-010/00-introduction.md
+  - type: reading
+    title: Linting YAML
+    path: sections/section-010/module-10/course-000.md
+  - type: reading
+    title: What A Linter Checks
+    path: sections/section-010/module-10/course-010-what-a-linter-checks.md
+  - type: reading
+    title: Rules And The Configuration File
+    path: sections/section-010/module-10/course-020-rules-and-the-configuration-file.md
+  - type: reading
+    title: Make A File Pass yamllint — Task
+    path: sections/section-010/module-10/labs/lab-01/question.md
+  - type: lab
+    title: Make A File Pass yamllint
+    path: sections/section-010/module-10/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 10m
+    topic: yamllint
+    task_kind: fix
+    learning_goals:
+    - Read a yamllint report and fix a YAML file until it passes yamllint in strict mode, keeping
+      its data and comments.
+    tags:
+    - yaml
+    - yamllint
+    - linting
+    resources:
+    - name: yamllint rules
+      url: https://yamllint.readthedocs.io/en/stable/rules.html
+    - name: yamllint configuration
+      url: https://yamllint.readthedocs.io/en/stable/configuration.html
+  - type: reading
+    title: Make A File Pass yamllint — Solution
+    path: sections/section-010/module-10/labs/lab-01/solution.md
+  - type: reading
+    title: Linters In Editors And Pipelines
+    path: sections/section-010/module-10/course-030-linters-in-editors-and-pipelines.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-10/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Linting YAML'
+    path: sections/section-010/module-10/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: reading
+    title: Querying YAML And JSON
+    path: sections/section-010/module-20/course-000.md
+  - type: reading
+    title: Query JSON With jq
+    path: sections/section-010/module-20/course-010-query-json-with-jq.md
+  - type: reading
+    title: Query YAML With yq
+    path: sections/section-010/module-20/course-020-query-yaml-with-yq.md
+  - type: reading
+    title: Edit Values With yq
+    path: sections/section-010/module-20/course-030-edit-values-with-yq.md
+  - type: reading
+    title: Pull And Change Values With yq — Task
+    path: sections/section-010/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Pull And Change Values With yq
+    path: sections/section-010/module-20/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: yq-jq-queries
+    task_kind: build
+    learning_goals:
+    - Pull values from a YAML file with a yq select filter, and change, add and delete values
+      in place with yq -i, keeping comments.
+    tags:
+    - yaml
+    - yq
+    - jq
+    - queries
+    resources:
+    - name: 'yq: select'
+      url: https://mikefarah.gitbook.io/yq/operators/select
+    - name: 'yq: assign (update)'
+      url: https://mikefarah.gitbook.io/yq/operators/assign-update
+    - name: jq manual
+      url: https://jqlang.org/manual/v1.8/
+  - type: reading
+    title: Pull And Change Values With yq — Solution
+    path: sections/section-010/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-20/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Querying YAML And JSON'
+    path: sections/section-010/module-20/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: reading
+    title: Validating With Schemas
+    path: sections/section-010/module-30/course-000.md
+  - type: reading
+    title: What JSON Schema Is
+    path: sections/section-010/module-30/course-010-what-json-schema-is.md
+  - type: reading
+    title: Validate With check-jsonschema
+    path: sections/section-010/module-30/course-020-validate-with-check-jsonschema.md
+  - type: reading
+    title: Validate Files Against A Schema — Task
+    path: sections/section-010/module-30/labs/lab-01/question.md
+  - type: lab
+    title: Validate Files Against A Schema
+    path: sections/section-010/module-30/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: json-schema
+    task_kind: fix
+    learning_goals:
+    - Validate YAML files against a given JSON Schema with check-jsonschema, and fix type, enum
+      and unknown-key errors in the data without changing the schema.
+    tags:
+    - yaml
+    - json-schema
+    - check-jsonschema
+    - validation
+    resources:
+    - name: Understanding JSON Schema
+      url: https://json-schema.org/understanding-json-schema/
+    - name: check-jsonschema documentation
+      url: https://check-jsonschema.readthedocs.io/en/stable/
+  - type: reading
+    title: Validate Files Against A Schema — Solution
+    path: sections/section-010/module-30/labs/lab-01/solution.md
+  - type: reading
+    title: 'Preview: kubeconform'
+    path: sections/section-010/module-30/course-030-preview-kubeconform.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-30/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Validating With Schemas'
+    path: sections/section-010/module-30/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: quiz
+    title: Final Domain Quiz
+    path: sections/final-domain-quiz.yaml
+    question_count: 10
+    pass_score: 70
