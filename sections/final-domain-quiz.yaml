@@ -1,0 +1,242 @@
+# Final domain quiz. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats162-final
+course_id: ATS162
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats162-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Order the checks of a pipeline.
+  source_readings:
+  - sections/section-010/module-10/course-030-linters-in-editors-and-pipelines.md
+  - sections/section-010/module-30/course-020-validate-with-check-jsonschema.md
+  prompt: Which tool answers which question?
+  options:
+  - id: a
+    text: '`yamllint`: is the file written cleanly? A schema validator: are the keys, types and values
+      right?'
+    explanation: Correct.
+  - id: b
+    text: '`yamllint`: are the values right? A schema validator: is the indentation right?'
+    explanation: It is the other way round.
+  - id: c
+    text: Both check only that the file parses.
+    explanation: Both check more than parsing.
+  - id: d
+    text: '`yq` replaces both.'
+    explanation: '`yq` queries and edits; it checks neither style nor schema.'
+  correct_option: a
+  explanation: A linter checks style and safety; a schema checks the data.
+- id: ats162-final-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain YAML 1.1 and 1.2 differences across tools.
+  source_readings:
+  - sections/section-010/module-10/course-020-rules-and-the-configuration-file.md
+  - sections/section-010/module-30/course-020-validate-with-check-jsonschema.md
+  prompt: 'A file has `enabled: yes`. Which statement is true?'
+  options:
+  - id: a
+    text: Every tool reads `true`.
+    explanation: YAML 1.2 tools read the text `yes`.
+  - id: b
+    text: '`yamllint` reports it, and a schema that wants a boolean rejects it under YAML 1.2.'
+    explanation: 'Correct. Write `enabled: true`.'
+  - id: c
+    text: Only Kubernetes cares about it.
+    explanation: Many tools differ on it.
+  - id: d
+    text: YAML does not allow the word `yes`.
+    explanation: It is valid YAML; its meaning depends on the version.
+  correct_option: b
+  explanation: '`yes` is a boolean in YAML 1.1 and text in YAML 1.2. `true` means the same everywhere.'
+- id: ats162-final-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the yamllint exit code.
+  source_readings:
+  - sections/section-010/module-10/course-010-what-a-linter-checks.md
+  prompt: '`yamllint relay.yaml` prints nothing. What does that mean?'
+  options:
+  - id: a
+    text: '`yamllint` crashed.'
+    explanation: A crash prints an error.
+  - id: b
+    text: The file is empty.
+    explanation: An empty file gets a report too.
+  - id: c
+    text: The file passed every rule, and the exit code is 0.
+    explanation: Correct.
+  - id: d
+    text: The file was skipped.
+    explanation: Named files are always checked.
+  correct_option: c
+  explanation: '`yamllint` prints nothing for a clean file and exits with 0.'
+- id: ats162-final-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Pick the right linter option.
+  source_readings:
+  - sections/section-010/module-10/course-020-rules-and-the-configuration-file.md
+  prompt: Warnings must fail your pipeline step. Which command do you run?
+  options:
+  - id: a
+    text: '`yamllint -d relaxed .`'
+    explanation: That turns errors into warnings.
+  - id: b
+    text: '`yamllint -f parsable .`'
+    explanation: That only changes the output format.
+  - id: c
+    text: '`yamllint . || true`'
+    explanation: That makes the step pass whatever happens.
+  - id: d
+    text: '`yamllint -s .`'
+    explanation: Correct. Strict mode exits with 2 on warnings.
+  correct_option: d
+  explanation: Strict mode (`-s`) exits with 2 when there are warnings but no errors.
+- id: ats162-final-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Query YAML with yq.
+  source_readings:
+  - sections/section-010/module-20/course-020-query-yaml-with-yq.md
+  prompt: Which command prints the names of the enabled stations from `stations.yaml`, one per line, without
+    quotes?
+  options:
+  - id: a
+    text: '`yq ''.stations[] | select(.enabled) | .name'' stations.yaml`'
+    explanation: Correct.
+  - id: b
+    text: '`yq ''.stations.enabled.name'' stations.yaml`'
+    explanation: '`.stations` is a list; it needs `[]` and `select`.'
+  - id: c
+    text: '`jq ''.stations[] | select(.enabled) | .name'' stations.yaml`'
+    explanation: '`jq` reads JSON, not YAML.'
+  - id: d
+    text: '`yq -o json ''.stations[].name'' stations.yaml`'
+    explanation: That prints every name, with quotes.
+  correct_option: a
+  explanation: Take every item, keep the enabled ones with `select`, then print `.name`. `yq` prints plain
+    strings.
+- id: ats162-final-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Edit a list item with yq.
+  source_readings:
+  - sections/section-010/module-20/course-030-edit-values-with-yq.md
+  prompt: Which command adds `radar` to the sensors of the bridge station and keeps the rest of the file?
+  options:
+  - id: a
+    text: '`yq -i ''.stations[] | select(.name == "bridge") | .sensors += ["radar"]'' stations.yaml`'
+    explanation: Without parentheses, the file is replaced by the bridge station.
+  - id: b
+    text: '`yq -i ''(.stations[] | select(.name == "bridge") | .sensors) += ["radar"]'' stations.yaml`'
+    explanation: Correct.
+  - id: c
+    text: '`yq ''(.stations[] | select(.name == "bridge") | .sensors) += ["radar"]'' stations.yaml > stations.yaml`'
+    explanation: '`>` empties the file before `yq` reads it.'
+  - id: d
+    text: '`jq -i ''.stations[1].sensors += ["radar"]'' stations.yaml`'
+    explanation: '`jq` has no `-i` and reads JSON.'
+  correct_option: b
+  explanation: Parentheses around the selecting left side change one item; `-i` saves the result in place.
+- id: ats162-final-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Edit JSON with jq.
+  source_readings:
+  - sections/section-010/module-20/course-030-edit-values-with-yq.md
+  prompt: How do you save a change made with `jq`?
+  options:
+  - id: a
+    text: With `jq -i`.
+    explanation: '`jq` has no in-place option.'
+  - id: b
+    text: With `jq ... file.json > file.json`.
+    explanation: The shell empties the file before `jq` reads it.
+  - id: c
+    text: Write to a new file, then move it over the old one.
+    explanation: Correct.
+  - id: d
+    text: '`jq` saves every change on its own.'
+    explanation: '`jq` only prints.'
+  correct_option: c
+  explanation: '`jq` prints the result. Write it to a new file and replace the old file with `mv`.'
+- id: ats162-final-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read a schema error path.
+  source_readings:
+  - sections/section-010/module-30/course-020-validate-with-check-jsonschema.md
+  prompt: '`check-jsonschema` reports `extra.yaml::$: ''mode'' is a required property`. Why is the path
+    only `$`?'
+  options:
+  - id: a
+    text: The file is empty.
+    explanation: The file has data; one key is missing.
+  - id: b
+    text: The error is in the first line.
+    explanation: '`$` is a place in the data, not a line.'
+  - id: c
+    text: '`mode` has the wrong type.'
+    explanation: A wrong type names the path of the key.
+  - id: d
+    text: The missing key belongs to the whole mapping, which `$` stands for.
+    explanation: Correct.
+  correct_option: d
+  explanation: '`$` is the whole document. A missing or extra key is an error of the mapping that should
+    hold it.'
+- id: ats162-final-q09
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Validate against a schema without changing the rules.
+  source_readings:
+  - sections/section-010/module-30/course-020-validate-with-check-jsonschema.md
+  prompt: 'A settings file fails its schema because `port: "8080"` is a string. What is the right fix?'
+  options:
+  - id: a
+    text: 'Write `port: 8080` without quotes.'
+    explanation: Correct. Fix the data, not the rules.
+  - id: b
+    text: Change the schema type of `port` to `string`.
+    explanation: That hides the mistake from every program that needs a number.
+  - id: c
+    text: Remove `port` from `required`.
+    explanation: The value would still be the wrong type.
+  - id: d
+    text: Run `yamllint` instead.
+    explanation: '`yamllint` does not check types against a schema.'
+  correct_option: a
+  explanation: The quotes make the port a string. Remove them so the data matches the schema.
+- id: ats162-final-q10
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Use schemas in an editor.
+  source_readings:
+  - sections/section-010/module-30/course-020-validate-with-check-jsonschema.md
+  prompt: How can the YAML language server in your editor know which schema a file uses?
+  options:
+  - id: a
+    text: It guesses from the colours in the file.
+    explanation: It uses explicit sources.
+  - id: b
+    text: It asks `yamllint`.
+    explanation: '`yamllint` does not use schemas.'
+  - id: c
+    text: 'From a `# yaml-language-server: $schema=...` comment, an editor setting, or the SchemaStore
+      catalog.'
+    explanation: Correct.
+  - id: d
+    text: Only from the file name `schema.yaml`.
+    explanation: There is no such fixed name.
+  correct_option: c
+  explanation: A modeline comment, an editor setting or the SchemaStore catalog connects a file to its
+    schema.
